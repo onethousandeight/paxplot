@@ -110,6 +110,29 @@ def test_render_returns_figure_with_line_collection_and_axis_text() -> None:
     assert {"low", "high"}.issubset({text.get_text() for text in ax.texts})
 
 
+def test_axis_titles_render_below_the_plot_area() -> None:
+    labels = {"First axis", "Second axis"}
+    plot = (
+        pax.ParallelPlot()
+        .set_data([[0.0, 0.0], [1.0, 1.0]])
+        .set_axis_label(0, "First axis")
+        .set_axis_label(1, "Second axis")
+    )
+
+    fig = plot.render()
+    try:
+        ax = fig.axes[0]
+        fig.canvas.draw()
+        titles = [text for text in ax.texts if text.get_text() in labels]
+        assert len(titles) == 2
+        data_bottom = ax.transData.transform((0.0, 0.0))[1]
+        for title in titles:
+            assert title.get_va() == "top"
+            assert title.get_window_extent().y1 <= data_bottom
+    finally:
+        plt.close(fig)
+
+
 def test_render_adds_colorbar_with_label() -> None:
     plot = (
         pax.ParallelPlot()

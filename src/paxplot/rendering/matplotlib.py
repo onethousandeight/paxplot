@@ -151,10 +151,10 @@ def render_matplotlib(render_data: RenderData, **kwargs: object) -> Figure:
         if axis.label_visible:
             title = ax.text(
                 axis.x,
-                1.04,
+                -0.04,
                 axis.label,
                 ha="center",
-                va="bottom",
+                va="top",
                 fontsize=rcParams["axes.titlesize"],
                 fontweight=rcParams["axes.titleweight"],
             )
@@ -181,7 +181,7 @@ def render_matplotlib(render_data: RenderData, **kwargs: object) -> Figure:
     left_limit = float(render_data.x.min()) - 0.2
     right_limit = float(render_data.x.max()) + 0.2
     ax.set_xlim(left_limit, right_limit)
-    ax.set_ylim(-0.05, 1.08)
+    ax.set_ylim(-0.08, 1.05)
     ax.set_xticks([])
     ax.set_yticks([])
     for spine in ax.spines.values():
