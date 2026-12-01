@@ -11,6 +11,9 @@ Parallel coordinates are a common way to visualize high-dimensional data. The
 figure above shows the built-in `tradeoff` dataset; the
 {doc}`/auto_examples/pandas_usage` example reproduces it.
 
+New to paxplot? Start with {doc}`getting_started`, then browse the
+{doc}`/auto_examples/index` gallery for complete, runnable scripts.
+
 To install:
 
 ```console
@@ -23,7 +26,6 @@ $ pip install paxplot
 :maxdepth: 1
 
 getting_started
-advanced_usage
 auto_examples/index
 api
 release

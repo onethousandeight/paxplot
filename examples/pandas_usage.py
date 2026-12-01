@@ -3,6 +3,9 @@ Pandas DataFrames
 =================
 
 Load the trade-off dataset, plot its columns, and add a colorbar.
+
+``set_data`` accepts row-oriented sequences rather than a DataFrame, so the
+selected columns are converted with ``.values.tolist()``.
 """
 
 import matplotlib.pyplot as plt

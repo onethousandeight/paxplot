@@ -1,6 +1,10 @@
 API Reference
 =============
 
+For a guided introduction, start with :doc:`getting_started`. For complete
+runnable scripts, see :doc:`/auto_examples/index`. This page documents the
+public classes, methods, and datasets.
+
 Plot Object
 -----------
 

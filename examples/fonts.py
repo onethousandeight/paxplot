@@ -4,6 +4,18 @@ Font Customization
 
 Reuse a font specification across axis titles, tick labels, and the
 colorbar while leaving other text at renderer defaults.
+
+Each text component owns a ``FontSpec``. Unset fields defer to the renderer, so
+partial specifications such as ``FontSpec(weight="bold")`` keep the renderer's
+role-specific defaults. ``family`` accepts a name or an ordered fallback list;
+``weight`` accepts CSS names from ``thin`` through ``black``; ``style`` accepts
+``normal``, ``italic``, or ``oblique``. Reusing a specification supplies
+independent values to each component.
+
+There is no plot-wide font inheritance. ``set_axis_label`` and
+``set_axis_ticks`` preserve fonts; supplying a replacement component resets its
+unspecified properties. ``set_colorbar`` preserves omitted title and tick
+components.
 """
 
 from matplotlib import pyplot as plt

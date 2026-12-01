@@ -10,6 +10,7 @@ from functools import partial
 from importlib import metadata
 
 from sphinx_gallery.scrapers import matplotlib_scraper
+from sphinx_gallery.sorting import ExplicitOrder
 
 sys.path.insert(0, os.path.abspath("../../src"))
 
@@ -75,7 +76,18 @@ sphinx_gallery_conf = {
     "filename_pattern": r"\.py",
     # Save vector graphics so figures stay sharp at any size.
     "image_scrapers": (partial(matplotlib_scraper, format="svg"),),
-    "within_subsection_order": "FileNameSortKey",
+    "within_subsection_order": ExplicitOrder(
+        [
+            "basic_usage.py",
+            "pandas_usage.py",
+            "axis_ticks.py",
+            "axis_limits.py",
+            "highlight.py",
+            "fonts.py",
+            "matplotlib_callout.py",
+            "serialization.py",
+        ]
+    ),
     "remove_config_comments": True,
     "download_all_examples": False,
 }
